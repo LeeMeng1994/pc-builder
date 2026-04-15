@@ -1,0 +1,30 @@
+{
+  "pages": [
+    { "path": "pages/index/index" },
+    { "path": "pages/config/config" },
+    { "path": "pages/my/my" },
+    { "path": "pages/cpu/cpu" },
+    { "path": "pages/gpu/gpu" },
+    { "path": "pages/motherboard/motherboard" },
+    { "path": "pages/memory/memory" },
+    { "path": "pages/psu/psu" },
+    { "path": "pages/case/case" }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "装机助手",
+    "navigationBarBackgroundColor": "#0f1923",
+    "backgroundColor": "#0f1923"
+  },
+  "tabBar": {
+    "color": "#5a6474",
+    "selectedColor": "#00d4ff",
+    "borderStyle": "black",
+    "backgroundColor": "#0a0f1a",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "浏览", "iconPath": "static/b.png", "selectedIconPath": "static/b-a.png" },
+      { "pagePath": "pages/config/config", "text": "配置单", "iconPath": "static/c.png", "selectedIconPath": "static/c-a.png" },
+      { "pagePath": "pages/my/my", "text": "我的", "iconPath": "static/m.png", "selectedIconPath": "static/m-a.png" }
+    ]
+  }
+}
