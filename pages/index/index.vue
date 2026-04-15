@@ -23,11 +23,11 @@
       </view>
       <view class="budget-presets">
         <view
-          v-for="preset in presets"
-          :key="preset"
+          v-for="p in presets"
+          :key="p.budget"
           class="preset-btn"
-          @click="setPreset(preset)"
-        >{{ preset }}元</view>
+          @click="setPreset(p)"
+        >{{ p.label }}</view>
       </view>
       <view class="gen-btn" @click="generateBuild">
         <text class="gen-btn-text">✨ 智能推荐配置</text>
@@ -125,56 +125,86 @@
 </template>
 
 <script>
-import { CATEGORIES, CPU_LIST, GPU_LIST, MOTHERBOARD_LIST, MEMORY_LIST, PSU_LIST, CASE_LIST, calcPsu, SOCKET_CHIPSETS } from '@/utils/data.js'
+import { CATEGORIES, CPU_LIST } from '@/utils/data.js'
 
 // 预算区间 → 配置方案
-const BUILD_PLANS = {
-  'low': [
-    // ¥2000-4000 入门
-    { key: 'cpu', id: 3 },      // Ryzen 5 5600 ¥1359
-    { key: 'motherboard', id: 3 }, // B550M ¥699
-    { key: 'memory', id: 1 },    // DDR4 16GB ¥359
-    { key: 'gpu', id: 1 },       // RTX 5060 8G ¥2499
-    { key: 'case', id: 5 },      // 先马趣玩 ¥189
-    { key: 'psu', id: 7 },      // 先马650W ¥259
-  ],
-  'mid': [
-    // ¥4000-7000 主流
-    { key: 'cpu', id: 2 },      // Ryzen 7 7800X3D ¥3099
-    { key: 'motherboard', id: 3 }, // B650M ¥899
-    { key: 'memory', id: 3 },    // DDR5 32GB ¥479
-    { key: 'gpu', id: 7 },      // RTX 5060 8G ¥2899
-    { key: 'case', id: 4 },      // 爱国者星璨 ¥299
-    { key: 'psu', id: 2 },      // 航嘉750W ¥479
-  ],
-  'high': [
-    // ¥7000-12000 高端
-    { key: 'cpu', id: 5 },      // Ryzen 9 9800X3D ¥3799
-    { key: 'motherboard', id: 5 }, // B650M ¥1099
-    { key: 'memory', id: 3 },    // DDR5 32GB ¥479
-    { key: 'gpu', id: 5 },       // RTX 5070 Ti ¥7599
-    { key: 'case', id: 1 },      // 乔思伯V12 ¥569
-    { key: 'psu', id: 4 },       // 海韵850W ¥1079
-  ],
-  'ultra': [
-    // ¥12000+ 发烧
-    { key: 'cpu', id: 1 },      // Ultra 9 285K ¥4799
-    { key: 'motherboard', id: 1 }, // ROG Z890 ¥5999
-    { key: 'memory', id: 5 },    // DDR5 32GB ¥899
-    { key: 'gpu', id: 4 },       // RTX 5070 Ti ¥8499
-    { key: 'case', id: 1 },      // 乔思伯V12 ¥569
-    { key: 'psu', id: 5 },      // 振华1000W ¥1499
-  ]
+const PLAN_LISTS = {
+  'cpu': CPU_LIST,
+  'gpu': GPU_LIST,
+  'motherboard': MOTHERBOARD_LIST,
+  'memory': MEMORY_LIST,
+  'psu': PSU_LIST,
+  'case': CASE_LIST
 }
 
-const PLAN_DATA = {
-  cpu: CPU_LIST,
-  gpu: GPU_LIST,
-  motherboard: MOTHERBOARD_LIST,
-  memory: MEMORY_LIST,
-  psu: PSU_LIST,
-  case: CASE_LIST
-}
+// 预算预设（严格不超过预算）
+const PRESETS = [
+  {
+    label: '¥3500 办公家用',
+    budget: 3500,
+    plan: [
+      { key: 'cpu', id: 3 },
+      { key: 'motherboard', id: 3 },
+      { key: 'memory', id: 1 },
+      { key: 'gpu', id: 10 },
+      { key: 'case', id: 5 },
+      { key: 'psu', id: 7 },
+    ],
+    total: 1359 + 699 + 269 + 2499 + 189 + 259
+  },
+  {
+    label: '¥6000 主流游戏',
+    budget: 6000,
+    plan: [
+      { key: 'cpu', id: 6 },
+      { key: 'motherboard', id: 4 },
+      { key: 'memory', id: 1 },
+      { key: 'gpu', id: 7 },
+      { key: 'case', id: 4 },
+      { key: 'psu', id: 2 },
+    ],
+    total: 1280 + 699 + 269 + 2899 + 299 + 479
+  },
+  {
+    label: '¥8500 高端游戏',
+    budget: 8500,
+    plan: [
+      { key: 'cpu', id: 2 },
+      { key: 'motherboard', id: 3 },
+      { key: 'memory', id: 3 },
+      { key: 'gpu', id: 5 },
+      { key: 'case', id: 4 },
+      { key: 'psu', id: 4 },
+    ],
+    total: 3099 + 899 + 479 + 7599 + 299 + 1079
+  },
+  {
+    label: '¥13000 旗舰',
+    budget: 13000,
+    plan: [
+      { key: 'cpu', id: 5 },
+      { key: 'motherboard', id: 5 },
+      { key: 'memory', id: 3 },
+      { key: 'gpu', id: 3 },
+      { key: 'case', id: 1 },
+      { key: 'psu', id: 4 },
+    ],
+    total: 3799 + 1099 + 479 + 13999 + 569 + 1079
+  },
+  {
+    label: '¥20000 发烧顶配',
+    budget: 20000,
+    plan: [
+      { key: 'cpu', id: 5 },
+      { key: 'motherboard', id: 5 },
+      { key: 'memory', id: 3 },
+      { key: 'gpu', id: 4 },
+      { key: 'case', id: 1 },
+      { key: 'psu', id: 5 },
+    ],
+    total: 3799 + 1099 + 479 + 8499 + 569 + 1499
+  }
+]
 
 const CATEGORY_ICON = {
   cpu: '🟠',
@@ -186,31 +216,31 @@ const CATEGORY_ICON = {
 }
 
 export default {
-  data() {
+  data: function() {
     return {
       budget: '',
-      presets: [3000, 5000, 8000, 12000, 20000],
+      presets: PRESETS,
       categories: CATEGORIES,
       recommendation: []
     }
   },
   computed: {
-    topCpu() {
+    topCpu: function() {
       return CPU_LIST.slice(0, 3)
     },
-    totalPrice() {
+    totalPrice: function() {
       return this.recommendation.reduce(function(s, i) { return s + (i.data.price || 0) }, 0)
     }
   },
   methods: {
-    setPreset(preset) {
-      this.budget = preset
+    setPreset: function(preset) {
+      this.budget = preset.budget
       this.generateBuild()
     },
-    goCategory(key) {
+    goCategory: function(key) {
       uni.navigateTo({ url: '/pages/' + key + '/' + key })
     },
-    getSpecs(item) {
+    getSpecs: function(item) {
       var d = item.data
       if (item.key === 'cpu') return d.platform + ' · ' + d.socket + ' · TDP ' + d.tdp + 'W'
       if (item.key === 'gpu') return d.vram + ' · ' + d.tdp + 'W · ' + d.length + 'mm'
@@ -220,71 +250,51 @@ export default {
       if (item.key === 'case') return d.form + ' · 显卡限长' + d.gpuLimit + 'mm'
       return ''
     },
-    generateBuild() {
+    generateBuild: function() {
       var budget = parseInt(this.budget) || 0
       if (!budget || budget < 1000) {
         uni.showToast({ title: '请输入有效预算（≥1000）', icon: 'none' })
         return
       }
 
-      // 根据预算选择方案
-      var plan
-      if (budget < 4000) plan = BUILD_PLANS['low']
-      else if (budget < 7000) plan = BUILD_PLANS['mid']
-      else if (budget < 12000) plan = BUILD_PLANS['high']
-      else plan = BUILD_PLANS['ultra']
-
-      // 构建推荐列表
-      var rec = []
-      var total = 0
-      for (var i = 0; i < plan.length; i++) {
-        var entry = plan[i]
-        var list = PLAN_DATA[entry.key] || []
-        var item = null
-        for (var j = 0; j < list.length; j++) {
-          if (list[j].id === entry.id) {
-            item = list[j]
-            break
-          }
-        }
-        if (item) {
-          total += item.price
-          rec.push({ key: entry.key, data: item, icon: CATEGORY_ICON[entry.key] || '📦' })
+      // 找最接近但不超预算的预设方案
+      var best = null
+      for (var i = 0; i < PRESETS.length; i++) {
+        var p = PRESETS[i]
+        if (p.total <= budget && (!best || p.total > best.total)) {
+          best = p
         }
       }
 
-      // 如果超出预算，降级GPU
-      if (total > budget * 1.05) {
-        // 降级到更便宜的GPU
-        var gpuList = GPU_LIST
-        for (var k = 0; k < gpuList.length; k++) {
-          var newTotal = total - (rec[3] ? rec[3].data.price : 0) + gpuList[k].price
-          if (newTotal <= budget) {
-            for (var m = 0; m < rec.length; m++) {
-              if (rec[m].key === 'gpu') {
-                rec[m].data = gpuList[k]
-                total = newTotal
-                rec[m].icon = CATEGORY_ICON['gpu']
-                break
-              }
-            }
+      // 如果所有预设都超预算，按最低预算方案降级
+      if (!best) best = PRESETS[0]
+
+      // 构建推荐列表
+      var rec = []
+      for (var j = 0; j < best.plan.length; j++) {
+        var entry = best.plan[j]
+        var list = PLAN_LISTS[entry.key] || []
+        for (var k = 0; k < list.length; k++) {
+          if (list[k].id === entry.id) {
+            var icon = CATEGORY_ICON[entry.key] || '📦'
+            rec.push({ key: entry.key, data: list[k], icon: icon })
             break
           }
         }
       }
 
       this.recommendation = rec
-      var savedTotal = this.totalPrice
-      uni.showToast({ title: '已生成推荐方案（' + savedTotal + '元）', icon: 'success' })
+      uni.showToast({ title: '推荐方案（' + best.total + '元）', icon: 'success' })
     },
-    applyBuild() {
+    applyBuild: function() {
       var cfg = {}
       for (var i = 0; i < this.recommendation.length; i++) {
-        var item = this.recommendation[i]
-        cfg[item.key] = item.data
+        var it = this.recommendation[i]
+        cfg[it.key] = it.data
       }
       uni.setStorageSync('pc_config', cfg)
       uni.showToast({ title: '已应用配置单！', icon: 'success' })
+      var self = this
       setTimeout(function() {
         uni.switchTab({ url: '/pages/config/config' })
       }, 800)
