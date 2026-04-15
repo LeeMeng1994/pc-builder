@@ -1,0 +1,162 @@
+
+.page.data-v-57280228 { min-height: 100vh; background: #0a0f1a; padding-bottom: 40rpx;
+}
+.hero.data-v-57280228 { text-align: center; padding: 40rpx 0 30rpx;
+}
+.hero-emoji.data-v-57280228 { font-size: 80rpx; display: block; margin-bottom: 12rpx;
+}
+.hero-title.data-v-57280228 { font-size: 52rpx; font-weight: 800; color: #e0e6f0; display: block;
+}
+.hero-sub.data-v-57280228 { font-size: 26rpx; color: #5a6474; display: block; margin-top: 8rpx;
+}
+
+/* 预算推荐卡片 */
+.budget-card.data-v-57280228 {
+  margin: 0 30rpx 30rpx;
+  background: linear-gradient(135deg, #0a2040 0%, #0d3050 100%);
+  border: 1rpx solid #1a4060;
+  border-radius: 24rpx;
+  padding: 28rpx 24rpx;
+}
+.budget-title.data-v-57280228 { font-size: 30rpx; font-weight: 700; color: #e0e6f0; display: block; margin-bottom: 20rpx;
+}
+.budget-input-row.data-v-57280228 { display: flex; align-items: center; margin-bottom: 16rpx;
+}
+.budget-label.data-v-57280228 { font-size: 28rpx; color: #8ba3c4; margin-right: 16rpx; flex-shrink: 0;
+}
+.budget-input.data-v-57280228 {
+  flex: 1;
+  background: #0a1428;
+  border: 1rpx solid #1a3050;
+  border-radius: 16rpx;
+  padding: 16rpx 20rpx;
+  font-size: 36rpx;
+  color: #00d4ff;
+  font-weight: 700;
+}
+.budget-unit.data-v-57280228 { font-size: 28rpx; color: #5a6474; margin-left: 16rpx;
+}
+.budget-presets.data-v-57280228 { display: flex; gap: 12rpx; flex-wrap: wrap; margin-bottom: 20rpx;
+}
+.preset-btn.data-v-57280228 {
+  background: #0a1428;
+  color: #00d4ff;
+  border: 1rpx solid #1a3050;
+  padding: 10rpx 20rpx;
+  border-radius: 40rpx;
+  font-size: 24rpx;
+}
+.gen-btn.data-v-57280228 {
+  background: linear-gradient(135deg, #00d4ff 0%, #0080ff 100%);
+  border-radius: 48rpx;
+  padding: 24rpx;
+  text-align: center;
+}
+.gen-btn-text.data-v-57280228 { font-size: 30rpx; color: #ffffff; font-weight: 700;
+}
+
+/* 推荐结果 */
+.result-card.data-v-57280228 {
+  margin: 0 30rpx 30rpx;
+  background: #111827;
+  border: 1rpx solid #1a3050;
+  border-radius: 24rpx;
+  padding: 24rpx;
+}
+.result-header.data-v-57280228 { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20rpx;
+}
+.result-title.data-v-57280228 { font-size: 28rpx; font-weight: 700; color: #e0e6f0;
+}
+.result-tag.data-v-57280228 { background: #0a3020; color: #4caf50; font-size: 22rpx; padding: 6rpx 16rpx; border-radius: 20rpx;
+}
+.result-item.data-v-57280228 {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #1a2236;
+}
+.result-item.data-v-57280228:last-of-type { border-bottom: none;
+}
+.result-icon.data-v-57280228 { font-size: 36rpx; margin-right: 16rpx; flex-shrink: 0;
+}
+.result-info.data-v-57280228 { flex: 1;
+}
+.result-name.data-v-57280228 { font-size: 28rpx; color: #e0e6f0; font-weight: 600; display: block;
+}
+.result-tags.data-v-57280228 { font-size: 22rpx; color: #5a6474; display: block; margin-top: 4rpx;
+}
+.result-right.data-v-57280228 { text-align: right; flex-shrink: 0; margin-left: 16rpx;
+}
+.result-price.data-v-57280228 { font-size: 28rpx; color: #ff6b35; font-weight: 700; display: block;
+}
+.result-check.data-v-57280228 { font-size: 24rpx; color: #4caf50; display: block; margin-top: 4rpx;
+}
+.result-actions.data-v-57280228 { display: flex; gap: 16rpx; margin-top: 20rpx;
+}
+.action-btn.data-v-57280228 {
+  flex: 1;
+  background: #00d4ff;
+  border-radius: 48rpx;
+  padding: 20rpx;
+  text-align: center;
+  color: #0a0f1a;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+.action-btn-outline.data-v-57280228 {
+  flex: 1;
+  background: transparent;
+  border: 1rpx solid #2a3a5a;
+  border-radius: 48rpx;
+  padding: 20rpx;
+  text-align: center;
+  color: #5a6474;
+  font-size: 28rpx;
+}
+
+/* 分类 */
+.section.data-v-57280228 { padding: 0 30rpx; margin-bottom: 30rpx;
+}
+.section-header.data-v-57280228 { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20rpx;
+}
+.section-title.data-v-57280228 { font-size: 30rpx; font-weight: 700; color: #e0e6f0;
+}
+.section-more.data-v-57280228 { font-size: 26rpx; color: #5a6474;
+}
+.categories.data-v-57280228 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20rpx; margin-bottom: 20rpx;
+}
+.cat-card.data-v-57280228 { background: #111827; border: 2rpx solid; border-radius: 20rpx; padding: 24rpx 16rpx; text-align: center;
+}
+.cat-icon.data-v-57280228 { font-size: 44rpx; display: block; margin-bottom: 8rpx;
+}
+.cat-label.data-v-57280228 { font-size: 28rpx; color: #e0e6f0; font-weight: 600; display: block;
+}
+.cat-count.data-v-57280228 { font-size: 22rpx; color: #5a6474; display: block; margin-top: 4rpx;
+}
+
+/* 热门 */
+.item-card.data-v-57280228 { background: #111827; border-radius: 16rpx; padding: 20rpx; display: flex; align-items: center; margin-bottom: 14rpx;
+}
+.item-icon.data-v-57280228 { font-size: 40rpx; margin-right: 16rpx; flex-shrink: 0;
+}
+.item-info.data-v-57280228 { flex: 1;
+}
+.item-name.data-v-57280228 { font-size: 28rpx; color: #e0e6f0; font-weight: 600; display: block; margin-bottom: 8rpx;
+}
+.item-tags.data-v-57280228 { display: flex; gap: 8rpx; flex-wrap: wrap;
+}
+.tag.data-v-57280228 { background: #1a2236; color: #5a6474; font-size: 20rpx; padding: 4rpx 12rpx; border-radius: 8rpx;
+}
+.item-right.data-v-57280228 { text-align: right; flex-shrink: 0; margin-left: 16rpx;
+}
+.item-price.data-v-57280228 { font-size: 30rpx; color: #ff6b35; font-weight: 700; display: block;
+}
+.item-score.data-v-57280228 { font-size: 22rpx; color: #ffc400; display: block; margin-top: 4rpx;
+}
+.tip-card.data-v-57280228 { margin: 0 30rpx; background: #111827; border-radius: 16rpx; padding: 20rpx 24rpx; display: flex; align-items: center;
+}
+.tip-icon.data-v-57280228 { font-size: 32rpx; margin-right: 12rpx; flex-shrink: 0;
+}
+.tip-text.data-v-57280228 { font-size: 24rpx; color: #5a6474;
+}
+

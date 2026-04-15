@@ -1,0 +1,67 @@
+
+.page.data-v-0be17cc6 { min-height: 100vh; background: #0a0f1a; padding-bottom: 60rpx;
+}
+.header.data-v-0be17cc6 {
+  text-align: center;
+  padding: 60rpx 0 40rpx;
+}
+.header-emoji.data-v-0be17cc6 { font-size: 100rpx; display: block; margin-bottom: 16rpx;
+}
+.header-title.data-v-0be17cc6 { font-size: 52rpx; font-weight: 800; color: #e0e6f0;
+}
+.nav-list.data-v-0be17cc6 {
+  padding: 0 30rpx;
+  margin-bottom: 30rpx;
+}
+.nav-item.data-v-0be17cc6 {
+  background: #111827;
+  border-radius: 20rpx;
+  padding: 28rpx 24rpx;
+  display: flex;
+  align-items: center;
+}
+.nav-icon.data-v-0be17cc6 { font-size: 48rpx; margin-right: 20rpx; flex-shrink: 0;
+}
+.nav-info.data-v-0be17cc6 { flex: 1;
+}
+.nav-name.data-v-0be17cc6 { font-size: 32rpx; color: #e0e6f0; font-weight: 600; display: block; margin-bottom: 4rpx;
+}
+.nav-desc.data-v-0be17cc6 { font-size: 24rpx; color: #5a6474; display: block;
+}
+.nav-arrow.data-v-0be17cc6 { font-size: 48rpx; color: #2a3a5a; flex-shrink: 0;
+}
+.card.data-v-0be17cc6 {
+  margin: 0 30rpx 30rpx;
+  background: #111827;
+  border-radius: 20rpx;
+  padding: 28rpx 24rpx;
+}
+.card-title.data-v-0be17cc6 { font-size: 30rpx; font-weight: 700; color: #e0e6f0; display: block; margin-bottom: 24rpx;
+}
+.step-list.data-v-0be17cc6 { display: flex; flex-direction: column; gap: 20rpx;
+}
+.step.data-v-0be17cc6 { display: flex; align-items: flex-start;
+}
+.step-num.data-v-0be17cc6 {
+  width: 44rpx; height: 44rpx;
+  background: #1a2840;
+  color: #00d4ff;
+  font-size: 24rpx;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin-right: 16rpx; flex-shrink: 0;
+  font-weight: 700;
+}
+.step-body.data-v-0be17cc6 { flex: 1;
+}
+.step-title.data-v-0be17cc6 { font-size: 28rpx; color: #e0e6f0; font-weight: 600; display: block; margin-bottom: 4rpx;
+}
+.step-desc.data-v-0be17cc6 { font-size: 24rpx; color: #5a6474; display: block;
+}
+.footer.data-v-0be17cc6 {
+  text-align: center;
+  padding: 20rpx 30rpx 0;
+}
+.footer-text.data-v-0be17cc6 { font-size: 24rpx; color: #2a3a5a; display: block; margin-bottom: 8rpx;
+}
+

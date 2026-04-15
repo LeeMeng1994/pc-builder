@@ -125,7 +125,7 @@
 </template>
 
 <script>
-import { CATEGORIES, CPU_LIST } from '@/utils/data.js'
+import { CATEGORIES, CPU_LIST, GPU_LIST, MOTHERBOARD_LIST, MEMORY_LIST, PSU_LIST, CASE_LIST } from '@/utils/data.js'
 
 // 预算区间 → 配置方案
 const PLAN_LISTS = {

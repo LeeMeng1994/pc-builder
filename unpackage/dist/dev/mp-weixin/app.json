@@ -1,0 +1,47 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/config/config",
+    "pages/my/my",
+    "pages/cpu/cpu",
+    "pages/gpu/gpu",
+    "pages/motherboard/motherboard",
+    "pages/memory/memory",
+    "pages/psu/psu",
+    "pages/case/case"
+  ],
+  "subPackages": [],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "装机助手",
+    "navigationBarBackgroundColor": "#0f1923",
+    "backgroundColor": "#0a0f1a"
+  },
+  "tabBar": {
+    "color": "#5a6474",
+    "selectedColor": "#00d4ff",
+    "borderStyle": "black",
+    "backgroundColor": "#0a0f1a",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "浏览",
+        "iconPath": "static/b.png",
+        "selectedIconPath": "static/b-a.png"
+      },
+      {
+        "pagePath": "pages/config/config",
+        "text": "配置单",
+        "iconPath": "static/c.png",
+        "selectedIconPath": "static/c-a.png"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的",
+        "iconPath": "static/m.png",
+        "selectedIconPath": "static/m-a.png"
+      }
+    ]
+  },
+  "usingComponents": {}
+}
